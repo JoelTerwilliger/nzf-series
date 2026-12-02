@@ -1,13 +1,13 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Net Zero Futures Research Series | Joel Terwilliger</title>
+<meta name="description" content="Joel Terwilliger's Net Zero Futures research: a PhD thesis, five policy briefs and practical tools on why urban climate plans stall between ambition and delivery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -34,6 +34,7 @@
   --white:      #FFFFFF;
 }
 
+html { scroll-behavior: smooth; }
 body {
   font-family: 'DM Sans', sans-serif;
   font-weight: 400;
@@ -41,244 +42,51 @@ body {
   background: var(--white);
   line-height: 1.7;
 }
-section[id] {
-  scroll-margin-top: 56px;
-}
+section[id] { scroll-margin-top: 64px; }
+a { color: var(--surrey-teal-dk); }
 
-/* ── HEADER ─────────────────────────────────────────────────────────────── */
+/* ── HEADER (sticky) ────────────────────────────────────────────────────── */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--gray-dark);
-  padding: 1rem 2rem;
+  padding: 0.85rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgba(29,168,160,0.25);
 }
 .site-header .logo {
   font-family: 'DM Serif Display', serif;
   color: var(--white);
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-}
-.site-header .badge {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--surrey-teal);
-  border: 1px solid var(--surrey-teal-dk);
-  padding: 0.25rem 0.75rem;
-  border-radius: 2rem;
-}
-
-/* ── HERO NAV (pill buttons) ───────────────────────────────────────────── */
-.hero-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
-}
-.hero-nav a {
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: 1.05rem;
   letter-spacing: 0.02em;
   text-decoration: none;
-  padding: 0.5rem 1rem;
-  border-radius: 2rem;
-  border: 1px solid;
   white-space: nowrap;
-  transition: opacity 0.15s, transform 0.15s;
 }
-.hero-nav a:hover { opacity: 0.8; }
-.hero-nav a.nav-teal   { color: var(--surrey-teal-pl);   background: rgba(29,168,160,0.16); border-color: rgba(29,168,160,0.5); }
-.hero-nav a.nav-green  { color: var(--surrey-green-pl);  background: rgba(46,125,79,0.18);  border-color: rgba(46,125,79,0.55); }
-.hero-nav a.nav-purple { color: var(--surrey-purple-pl); background: rgba(123,63,158,0.2);  border-color: rgba(123,63,158,0.55); }
-.hero-nav a.nav-amber  { color: var(--surrey-amber-pl);  background: rgba(200,154,26,0.18); border-color: rgba(200,154,26,0.5); }
-
-/* ── COMPASS SECTION ─────────────────────────────────────────────────────── */
-.compass-section {
-  padding: 3.5rem 0;
-  border-top: 1px solid var(--gray-light);
-}
-.compass-section h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 1.7rem;
-  margin-bottom: 0.5rem;
-  color: var(--gray-dark);
-}
-.compass-section > p {
-  font-size: 1rem;
-  color: var(--gray-mid);
-  line-height: 1.85;
-  margin-bottom: 1.5rem;
-  max-width: 640px;
-}
-.compass-brief-legend {
+.site-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 2rem;
+  gap: 1.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-.brief-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.72rem;
+.site-nav::-webkit-scrollbar { display: none; }
+.site-nav a {
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  padding: 0.3rem 0.7rem 0.3rem 0.5rem;
-  border-radius: 2rem;
+  color: #B4B2A9;
+  text-decoration: none;
   white-space: nowrap;
-  text-decoration: none;
+  transition: color 0.15s;
 }
-.brief-badge .dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.bb1 { background: var(--surrey-teal-pl);    color: var(--surrey-teal-dk);  border: 1px solid rgba(29,168,160,0.3); }
-.bb1 .dot { background: var(--surrey-teal-dk); }
-.bb2 { background: var(--surrey-amber-pl);   color: var(--surrey-amber);    border: 1px solid rgba(200,154,26,0.3); }
-.bb2 .dot { background: var(--surrey-amber); }
-.bb3 { background: var(--surrey-crimson-pl); color: var(--surrey-crimson);  border: 1px solid rgba(176,48,32,0.25); }
-.bb3 .dot { background: var(--surrey-crimson); }
-.bb4 { background: var(--surrey-blue-pl);    color: var(--surrey-blue);     border: 1px solid rgba(74,144,196,0.3); }
-.bb4 .dot { background: var(--surrey-blue); }
-.bb5 { background: var(--surrey-green-pl);   color: var(--surrey-green);    border: 1px solid rgba(46,125,79,0.25); }
-.bb5 .dot { background: var(--surrey-green); }
-
-.compass-domain-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-@media (max-width: 600px) {
-  .compass-domain-grid { grid-template-columns: 1fr; }
-}
-.compass-domain-card {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--gray-light);
-}
-.compass-domain-header {
-  padding: 0.7rem 1rem;
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-}
-.compass-domain-header strong {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--white);
-}
-.compass-domain-header em {
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.75);
-  font-style: italic;
-}
-.dh-social     { background: #0F6E56; }
-.dh-learning   { background: #0B1F4D; }
-.dh-governance { background: #0078C7; }
-.dh-financial  { background: #3B6D11; }
-
-.compass-domain-body {
-  padding: 0.9rem 1rem;
-  background: var(--white);
-}
-.compass-domain-body .domain-q {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--gray-dark);
-  line-height: 1.5;
-  margin-bottom: 0.6rem;
-}
-.compass-domain-body .domain-rc {
-  font-size: 0.82rem;
-  color: var(--gray-mid);
-  line-height: 1.65;
-  margin-bottom: 0.65rem;
-}
-.domain-brief-refs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-top: 0.5rem;
-}
-.domain-brief-refs .brief-badge {
-  font-size: 0.68rem;
-  padding: 0.2rem 0.55rem 0.2rem 0.4rem;
-}
-
-.compass-ee-box {
-  background: #FDDCBA;
-  border: 1px solid #A0522D;
-  border-radius: 8px;
-  padding: 0.9rem 1.1rem;
-  margin-bottom: 1.5rem;
-}
-.compass-ee-box p {
-  font-size: 0.88rem;
-  color: #5C2A00;
-  line-height: 1.65;
-  margin-bottom: 0 !important;
-}
-
-.compass-image-block {
-  margin: 1.5rem 0;
-}
-.compass-image-block img {
-  width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--gray-light);
-  display: block;
-}
-.compass-image-block figcaption {
-  font-size: 0.78rem;
-  color: var(--gray-mid);
-  font-style: italic;
-  margin-top: 0.5rem;
-  text-align: center;
-  line-height: 1.5;
-}
-.compass-dl-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 1.5rem;
-}
-.compass-dl-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 0.6rem 1.2rem;
-  border-radius: 2rem;
-  background: var(--surrey-amber-pl);
-  color: var(--surrey-amber);
-  border: 1px solid rgba(200,154,26,0.4);
-  text-decoration: none;
-  transition: opacity 0.15s;
-}
-.compass-dl-btn:hover { opacity: 0.8; }
-.compass-dl-btn svg { width: 14px; height: 14px; }
-
-.back-to-top {
-  display: inline-block;
-  margin-top: 2rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--surrey-teal-dk);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(21,122,115,0.3);
-}
-.back-to-top:hover { border-color: var(--surrey-teal-dk); }
+.site-nav a:hover { color: var(--surrey-teal); }
 
 /* ── HERO ────────────────────────────────────────────────────────────────── */
 .hero {
   background: var(--gray-dark);
-  padding: 5rem 2rem 6rem;
+  padding: 4.5rem 2rem 5.5rem;
   position: relative;
   overflow: hidden;
 }
@@ -319,10 +127,7 @@ section[id] {
   line-height: 1.15;
   margin-bottom: 1.5rem;
 }
-.hero h1 em {
-  color: var(--surrey-teal);
-  font-style: italic;
-}
+.hero h1 em { color: var(--surrey-teal); font-style: italic; }
 .hero-sub {
   font-size: 1.05rem;
   color: #B4B2A9;
@@ -343,16 +148,165 @@ section[id] {
 }
 .hero-meta a:hover { border-color: var(--surrey-teal); }
 
+.hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.hero-nav a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.hero-nav a:hover { opacity: 0.8; }
+.hero-nav a.nav-teal    { color: var(--surrey-teal-pl);    background: rgba(29,168,160,0.16); border-color: rgba(29,168,160,0.5); }
+.hero-nav a.nav-green   { color: var(--surrey-green-pl);   background: rgba(46,125,79,0.18);  border-color: rgba(46,125,79,0.55); }
+.hero-nav a.nav-purple  { color: var(--surrey-purple-pl);  background: rgba(123,63,158,0.2);  border-color: rgba(123,63,158,0.55); }
+.hero-nav a.nav-amber   { color: var(--surrey-amber-pl);   background: rgba(200,154,26,0.18); border-color: rgba(200,154,26,0.5); }
+.hero-nav a.nav-blue    { color: var(--surrey-blue-pl);    background: rgba(74,144,196,0.18); border-color: rgba(74,144,196,0.5); }
+
 /* ── LAYOUT ─────────────────────────────────────────────────────────────── */
 .content-wrap {
   max-width: 760px;
   margin: 0 auto;
   padding: 0 2rem;
 }
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--surrey-teal);
+  margin-bottom: 1.25rem;
+}
+.back-to-top {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--surrey-teal-dk);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(21,122,115,0.3);
+}
+.back-to-top:hover { border-color: var(--surrey-teal-dk); }
+
+/* ── CALLOUT (commentary) ───────────────────────────────────────────────── */
+.callout {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  margin: 1.75rem 0 0.5rem;
+  padding: 1.1rem 1.35rem;
+  background: var(--surrey-green-pl);
+  border: 1px solid rgba(46,125,79,0.25);
+  border-left: 4px solid var(--surrey-green);
+  border-radius: 0 10px 10px 0;
+  transition: box-shadow 0.2s;
+}
+.callout:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+.callout-label { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--surrey-green); margin-bottom: 0.3rem; }
+.callout-title { display: block; font-family: 'DM Serif Display', serif; font-size: 1.15rem; line-height: 1.35; color: var(--gray-dark); margin-bottom: 0.35rem; }
+.callout-desc { display: block; font-size: 0.88rem; color: var(--gray-mid); line-height: 1.65; }
+.callout-more { color: var(--surrey-green); font-weight: 500; white-space: nowrap; }
+
+/* ── ROADMAP (macro / meso / micro) ─────────────────────────────────────── */
+.roadmap-section { padding: 3.5rem 0 0; }
+.roadmap-section h2 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: 0.9rem; }
+.roadmap-intro { font-size: 1rem; color: var(--gray-mid); line-height: 1.8; margin-bottom: 1.75rem; max-width: 640px; }
+.level { display: grid; grid-template-columns: 84px 1fr; gap: 1.25rem; padding: 1.25rem 0; border-top: 1px solid var(--gray-light); }
+.level:last-child { border-bottom: 1px solid var(--gray-light); }
+.level-tag {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--white); border-radius: 6px; padding: 0.45rem 0; text-align: center; align-self: start;
+}
+.lv-macro { background: var(--surrey-teal-dk); }
+.lv-meso  { background: var(--surrey-blue); }
+.lv-micro { background: var(--surrey-green); }
+.level-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; line-height: 1.35; margin-bottom: 0.35rem; }
+.level-evidence { font-size: 0.86rem; color: var(--gray-mid); line-height: 1.6; margin-bottom: 0.45rem; }
+.level-finding { font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.6rem; }
+.level-finding strong { font-weight: 500; }
+.level-outputs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.out {
+  font-size: 0.72rem; font-weight: 500; padding: 0.22rem 0.65rem; border-radius: 2rem; text-decoration: none;
+  background: var(--gray-pale); color: var(--gray-dark); border: 1px solid var(--gray-light);
+}
+.out:hover { border-color: var(--gray-mid); }
+.out.b1o { background: var(--surrey-teal-pl);    color: var(--surrey-teal-dk); border-color: rgba(29,168,160,0.3); }
+.out.b2o { background: var(--surrey-amber-pl);   color: var(--surrey-amber);   border-color: rgba(200,154,26,0.3); }
+.out.b3o { background: var(--surrey-crimson-pl); color: var(--surrey-crimson); border-color: rgba(176,48,32,0.25); }
+.out.b4o { background: var(--surrey-blue-pl);    color: var(--surrey-blue);    border-color: rgba(74,144,196,0.3); }
+.out.b5o { background: var(--surrey-green-pl);   color: var(--surrey-green);   border-color: rgba(46,125,79,0.25); }
+
+/* ── THESIS (dig deeper) ────────────────────────────────────────────────── */
+.thesis-section { padding: 3.5rem 0; border-top: 1px solid var(--gray-light); }
+.thesis-card {
+  background: var(--gray-dark);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.thesis-card::after {
+  content: ''; position: absolute; top: -90px; right: -90px; width: 260px; height: 260px;
+  border-radius: 50%; border: 1px solid rgba(29,168,160,0.25);
+}
+.thesis-kicker { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--surrey-teal); margin-bottom: 0.75rem; }
+.thesis-card h2 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; line-height: 1.3; margin-bottom: 0.9rem; position: relative; z-index: 1; }
+.thesis-card > p { font-size: 0.95rem; color: #B4B2A9; line-height: 1.8; margin-bottom: 1.1rem; }
+.cite-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: #D3D1C7;
+  margin-bottom: 1.25rem;
+}
+.cite-box strong { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #888780; margin-bottom: 0.3rem; }
+.cite-box a { color: var(--surrey-teal); word-break: break-all; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 500;
+  padding: 0.6rem 1.2rem; border-radius: 2rem; text-decoration: none; border: 1px solid; transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn svg { width: 14px; height: 14px; }
+.btn-teal { background: var(--surrey-teal); color: var(--gray-dark); border-color: var(--surrey-teal); }
+
+/* ── USE & FEEDBACK ─────────────────────────────────────────────────────── */
+.use-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin: 0.5rem 0 2rem; }
+.use-item { padding: 1rem 1.1rem; border: 1px solid var(--gray-light); border-top: 3px solid var(--surrey-teal); border-radius: 8px; }
+.use-item p { font-size: 0.84rem !important; line-height: 1.6 !important; color: var(--gray-mid) !important; margin-bottom: 0 !important; }
+.use-item p.use-where { font-size: 0.7rem !important; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--surrey-teal-dk) !important; margin-bottom: 0.35rem !important; }
+.quote-feature {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--surrey-teal-pl);
+  border-radius: 12px;
+}
+.quote-feature p { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.35rem !important; line-height: 1.45 !important; color: var(--surrey-teal-dk) !important; margin-bottom: 0 !important; }
+.quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.quote { padding: 1rem 1.15rem; border-left: 3px solid var(--surrey-amber); background: var(--gray-pale); border-radius: 0 8px 8px 0; }
+.quote p { font-size: 0.88rem !important; line-height: 1.65 !important; margin-bottom: 0 !important; }
+.quote-source { font-size: 0.8rem !important; color: var(--gray-mid) !important; font-style: italic; margin-top: 1rem; }
+
+/* ── ABOUT: approach loops ──────────────────────────────────────────────── */
+.loops { margin: 0.25rem 0 1.5rem 1.25rem; }
+.loops li { font-size: 0.95rem; line-height: 1.75; margin-bottom: 0.5rem; padding-left: 0.25rem; }
+.loops li strong { font-weight: 500; }
 
 /* ── INTRO ───────────────────────────────────────────────────────────────── */
 .intro-section {
-  padding: 4rem 0 3rem;
+  padding: 3rem 0 3rem;
   border-bottom: 1px solid var(--gray-light);
 }
 .intro-section p {
@@ -361,10 +315,7 @@ section[id] {
   color: var(--gray-dark);
   margin-bottom: 1.2rem;
 }
-.intro-section p:last-child { margin-bottom: 0; }
-.intro-section p strong {
-  font-weight: 500;
-}
+.intro-section p strong { font-weight: 500; }
 
 .pull-quote {
   border-left: 3px solid var(--surrey-teal);
@@ -381,12 +332,7 @@ section[id] {
 }
 
 /* ── KEYWORD CHIPS ───────────────────────────────────────────────────────── */
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 1.75rem 0 0;
-}
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.75rem 0 0; }
 .chip {
   font-size: 0.75rem;
   font-weight: 500;
@@ -400,17 +346,7 @@ section[id] {
 .chip.purple { background: var(--surrey-purple-pl); color: var(--surrey-purple);  border: 1px solid rgba(123,63,158,0.25); }
 
 /* ── SERIES SECTION ──────────────────────────────────────────────────────── */
-.series-section {
-  padding: 3.5rem 0;
-}
-.section-label {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--surrey-teal);
-  margin-bottom: 1.5rem;
-}
+.series-section { padding: 3.5rem 0; }
 .series-section h2 {
   font-family: 'DM Serif Display', serif;
   font-size: 1.8rem;
@@ -426,11 +362,7 @@ section[id] {
 }
 
 /* ── BRIEF CARDS ─────────────────────────────────────────────────────────── */
-.brief-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
+.brief-list { display: flex; flex-direction: column; gap: 1.25rem; }
 .brief-card {
   display: grid;
   grid-template-columns: 56px 1fr auto;
@@ -444,9 +376,7 @@ section[id] {
   cursor: pointer;
   color: inherit;
 }
-.brief-card:hover {
-  box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-}
+.brief-card:hover { box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
 .brief-card:hover.b1 { border-color: var(--surrey-teal); }
 .brief-card:hover.b2 { border-color: var(--surrey-amber); }
 .brief-card:hover.b3 { border-color: var(--surrey-crimson); }
@@ -482,18 +412,8 @@ section[id] {
   line-height: 1.35;
   margin-bottom: 0.5rem;
 }
-.brief-desc {
-  font-size: 0.88rem;
-  color: var(--gray-mid);
-  line-height: 1.65;
-  margin-bottom: 0.5rem;
-}
-.brief-supplement {
-  font-size: 0.82rem;
-  color: var(--gray-mid);
-  font-style: italic;
-  line-height: 1.55;
-}
+.brief-desc { font-size: 0.88rem; color: var(--gray-mid); line-height: 1.65; margin-bottom: 0.5rem; }
+.brief-supplement { font-size: 0.82rem; color: var(--gray-mid); font-style: italic; line-height: 1.55; }
 .brief-supplement a {
   color: var(--surrey-teal-dk);
   text-decoration: none;
@@ -534,6 +454,13 @@ section[id] {
   font-size: 1.7rem;
   margin-bottom: 1.2rem;
   color: var(--gray-dark);
+  line-height: 1.25;
+}
+.narrative-section h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  margin: 2.25rem 0 0.8rem;
+  color: var(--gray-dark);
 }
 .narrative-section p {
   font-size: 1rem;
@@ -541,7 +468,6 @@ section[id] {
   line-height: 1.85;
   margin-bottom: 1.1rem;
 }
-.narrative-section p:last-child { margin-bottom: 0; }
 
 .highlight-box {
   background: var(--gray-pale);
@@ -550,20 +476,10 @@ section[id] {
   border-radius: 0 8px 8px 0;
   margin: 1.5rem 0;
 }
-.highlight-box p {
-  font-size: 0.95rem;
-  color: var(--gray-mid);
-  margin-bottom: 0 !important;
-  line-height: 1.75;
-}
+.highlight-box p { font-size: 0.95rem; color: var(--gray-mid); margin-bottom: 0 !important; line-height: 1.75; }
 
 /* ── INSIGHT GRID ────────────────────────────────────────────────────────── */
-.insight-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin: 2rem 0;
-}
+.insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
 .insight-item {
   padding: 1.1rem 1.25rem;
   border: 1px solid var(--gray-light);
@@ -575,7 +491,6 @@ section[id] {
 .insight-item.i-green  { border-left-color: var(--surrey-green); }
 .insight-item.i-amber  { border-left-color: var(--surrey-amber); }
 .insight-item.i-purple { border-left-color: var(--surrey-purple); }
-
 .insight-label {
   font-size: 0.68rem;
   font-weight: 500;
@@ -587,85 +502,203 @@ section[id] {
 .i-green  .insight-label { color: var(--surrey-green); }
 .i-amber  .insight-label { color: var(--surrey-amber); }
 .i-purple .insight-label { color: var(--surrey-purple); }
-
-.insight-item p {
-  font-size: 0.88rem;
-  color: var(--gray-dark);
-  line-height: 1.6;
-  margin-bottom: 0 !important;
-}
+.insight-item p { font-size: 0.88rem; color: var(--gray-dark); line-height: 1.6; margin-bottom: 0 !important; }
 .insight-item p strong { font-weight: 500; }
 
-/* ── ABOUT / FOOTER ──────────────────────────────────────────────────────── */
-.about-section {
-  background: var(--gray-pale);
-  margin: 3rem -2rem 0;
-  padding: 3rem 2rem;
-  border-top: 1px solid var(--gray-light);
-}
-.about-inner {
-  max-width: 760px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-.about-section h3 {
+/* ── COMPASS SECTION ─────────────────────────────────────────────────────── */
+.compass-section { padding: 3.5rem 0; border-top: 1px solid var(--gray-light); }
+.compass-section h2 {
   font-family: 'DM Serif Display', serif;
-  font-size: 1.15rem;
-  margin-bottom: 0.75rem;
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
   color: var(--gray-dark);
 }
-.about-section p {
-  font-size: 0.88rem;
+.compass-section > p {
+  font-size: 1rem;
   color: var(--gray-mid);
-  line-height: 1.8;
-  margin-bottom: 0.75rem;
+  line-height: 1.85;
+  margin-bottom: 1.5rem;
+  max-width: 640px;
 }
-.about-section p:last-child { margin-bottom: 0; }
-.about-section a {
-  color: var(--surrey-teal-dk);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(21,122,115,0.3);
-}
-.about-section a:hover { border-color: var(--surrey-teal-dk); }
-.about-links {
-  margin-top: 0.9rem;
-  display: flex;
-  gap: 1.25rem;
-  font-size: 0.82rem;
+.compass-brief-legend { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2rem; }
+.brief-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
   font-weight: 500;
-}
-.about-links a {
-  color: var(--surrey-teal-dk);
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.7rem 0.3rem 0.5rem;
+  border-radius: 2rem;
+  white-space: nowrap;
   text-decoration: none;
-  border-bottom: 1px solid rgba(21,122,115,0.3);
 }
-.about-links a:hover { border-color: var(--surrey-teal-dk); }
+.brief-badge .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.bb1 { background: var(--surrey-teal-pl);    color: var(--surrey-teal-dk);  border: 1px solid rgba(29,168,160,0.3); }
+.bb1 .dot { background: var(--surrey-teal-dk); }
+.bb2 { background: var(--surrey-amber-pl);   color: var(--surrey-amber);    border: 1px solid rgba(200,154,26,0.3); }
+.bb2 .dot { background: var(--surrey-amber); }
+.bb3 { background: var(--surrey-crimson-pl); color: var(--surrey-crimson);  border: 1px solid rgba(176,48,32,0.25); }
+.bb3 .dot { background: var(--surrey-crimson); }
+.bb4 { background: var(--surrey-blue-pl);    color: var(--surrey-blue);     border: 1px solid rgba(74,144,196,0.3); }
+.bb4 .dot { background: var(--surrey-blue); }
+.bb5 { background: var(--surrey-green-pl);   color: var(--surrey-green);    border: 1px solid rgba(46,125,79,0.25); }
+.bb5 .dot { background: var(--surrey-green); }
 
-footer {
-  background: var(--gray-dark);
-  padding: 2rem;
-  text-align: center;
+.compass-domain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.compass-domain-card { border-radius: 10px; overflow: hidden; border: 1px solid var(--gray-light); }
+.compass-domain-header { padding: 0.7rem 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
+.compass-domain-header strong { font-size: 0.92rem; font-weight: 600; color: var(--white); }
+.compass-domain-header em { font-size: 0.75rem; color: rgba(255,255,255,0.8); font-style: italic; }
+.dh-social     { background: #0F6E56; }
+.dh-learning   { background: #0B1F4D; }
+.dh-governance { background: #0078C7; }
+.dh-financial  { background: #3B6D11; }
+.compass-domain-body { padding: 0.9rem 1rem; background: var(--white); }
+.compass-domain-body .domain-q { font-size: 0.88rem; font-weight: 500; color: var(--gray-dark); line-height: 1.5; margin-bottom: 0.6rem; }
+.compass-domain-body .domain-rc { font-size: 0.82rem; color: var(--gray-mid); line-height: 1.65; margin-bottom: 0.65rem; }
+.domain-brief-refs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+.domain-brief-refs .brief-badge { font-size: 0.68rem; padding: 0.2rem 0.55rem 0.2rem 0.4rem; }
+
+.compass-ee-box {
+  background: #FDDCBA;
+  border: 1px solid #A0522D;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.5rem;
 }
-footer p {
-  font-size: 0.78rem;
-  color: #888780;
-  line-height: 1.7;
+.compass-ee-box p { font-size: 0.88rem; color: #5C2A00; line-height: 1.65; margin-bottom: 0 !important; }
+.compass-dl-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.compass-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  background: var(--surrey-amber-pl);
+  color: var(--surrey-amber);
+  border: 1px solid rgba(200,154,26,0.4);
+  text-decoration: none;
+  transition: opacity 0.15s;
 }
+.compass-dl-btn:hover { opacity: 0.8; }
+.compass-dl-btn svg { width: 14px; height: 14px; }
+
+/* ── ABOUT: bio ─────────────────────────────────────────────────────────── */
+.bio-intro {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.bio-photo {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 3px solid var(--surrey-teal-pl);
+}
+.bio-intro p { margin-bottom: 0 !important; font-size: 1.05rem !important; }
+.bio-links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.85rem; font-weight: 500; margin-top: 0.5rem; }
+.bio-links a { text-decoration: none; border-bottom: 1px solid rgba(21,122,115,0.3); }
+.bio-links a:hover { border-color: var(--surrey-teal-dk); }
+
+.timeline { list-style: none; margin: 0.5rem 0 0 6px; border-left: 2px solid var(--surrey-teal-pl); }
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 1rem;
+  padding: 0.55rem 0 0.55rem 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -6px; top: 0.95rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--surrey-teal);
+}
+.timeline .when { font-size: 0.78rem; font-weight: 500; color: var(--gray-mid); letter-spacing: 0.03em; padding-top: 0.1rem; }
+.timeline .what strong { font-weight: 500; }
+.timeline .what span { color: var(--gray-mid); }
+.timeline-group {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--surrey-teal-dk);
+  margin: 1.5rem 0 0.25rem;
+}
+
+/* ── PUBLICATIONS ───────────────────────────────────────────────────────── */
+.pubs-section {
+  background: var(--gray-pale);
+  padding: 3.5rem 2rem;
+  border-top: 1px solid var(--gray-light);
+}
+.pubs-inner { max-width: 760px; margin: 0 auto; }
+.pubs-inner h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.7rem;
+  margin-bottom: 0.6rem;
+}
+.pubs-intro { font-size: 0.95rem; color: var(--gray-mid); line-height: 1.75; margin-bottom: 1.5rem; }
+.pub-group {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  color: var(--gray-dark);
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--gray-light);
+}
+.pub-list { list-style: none; }
+.pub-list li {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--gray-dark);
+  padding-left: 1.75rem;
+  text-indent: -1.75rem;   /* hanging indent */
+  margin-bottom: 0.8rem;
+}
+.pub-list li a { word-break: break-all; text-decoration: none; border-bottom: 1px solid rgba(21,122,115,0.3); }
+.pub-list li a:hover { border-color: var(--surrey-teal-dk); }
+.pub-note { font-size: 0.88rem; color: var(--gray-mid); line-height: 1.65; margin-bottom: 0.6rem; }
+
+/* ── FOOTER ─────────────────────────────────────────────────────────────── */
+footer { background: var(--gray-dark); padding: 2rem; text-align: center; }
+footer p { font-size: 0.78rem; color: #888780; line-height: 1.7; }
 footer a { color: var(--surrey-teal); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+  .site-header { padding: 0.75rem 1rem; }
+  .site-nav { gap: 1rem; }
+  .content-wrap { padding: 0 1.25rem; }
+  .thesis-card { padding: 1.5rem 1.25rem; }
+  .insight-grid, .compass-domain-grid, .use-grid, .quote-grid { grid-template-columns: 1fr; }
+  .level { grid-template-columns: 1fr; gap: 0.6rem; }
+  .level-tag { justify-self: start; padding: 0.35rem 0.8rem; }
+  .bio-intro { grid-template-columns: 1fr; gap: 1rem; }
+  .bio-photo { width: 120px; height: 120px; }
   .brief-card { grid-template-columns: 44px 1fr; }
-  .brief-dl   { display: none; }
-  .insight-grid { grid-template-columns: 1fr; }
-  .about-inner  { grid-template-columns: 1fr; gap: 2rem; }
-  .about-section { margin: 3rem -1rem 0; padding: 2.5rem 1rem; }
+  .brief-num { width: 44px; height: 44px; font-size: 1.2rem; }
+  .brief-dl { display: none; }
+  .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .pubs-section { padding: 3rem 1.25rem; }
+}
+@media (max-width: 480px) {
+  .site-header .logo { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
 </style>
@@ -673,8 +706,16 @@ footer a:hover { text-decoration: underline; }
 <body>
 
 <header class="site-header">
-  <span class="logo">Joel Terwilliger</span>
-  <span class="badge">Research Series</span>
+  <a class="logo" href="#top">Joel Terwilliger</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#roadmap">The research</a>
+    <a href="#series">Briefs</a>
+    <a href="#sensemaking">Frameworks</a>
+    <a href="#compass">Compass</a>
+    <a href="#thesis">Thesis</a>
+    <a href="#about">About</a>
+    <a href="#publications">Publications</a>
+  </nav>
 </header>
 
 <section class="hero" id="top">
@@ -683,15 +724,16 @@ footer a:hover { text-decoration: underline; }
     <h1>Net Zero Futures<br>Research Series<br><em>does innovating net zero<br>mission governance actually work?</em></h1>
     <p class="hero-sub">A practitioner-researcher's journey through the gap between governance innovation ambition and the messy, under-resourced, people-dependent realities of cities trying to reach net zero.</p>
     <p class="hero-meta">
-      Joel Terwilliger &nbsp;·&nbsp; University of Surrey, 2026 &nbsp;·&nbsp;
-      <a href="https://www.linkedin.com/in/joel-terwilliger-8aab2a19/" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
-      <a href="https://orcid.org/0000-0003-4893-2846" target="_blank">ORCID 0000-0003-4893-2846</a>
+      Joel Terwilliger, PhD &nbsp;·&nbsp; University of Surrey, 2026 &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/joel-terwilliger/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp;
+      <a href="https://orcid.org/0000-0003-4893-2846" target="_blank" rel="noopener">ORCID 0000-0003-4893-2846</a>
     </p>
     <div class="hero-nav">
-      <a class="nav-teal" href="#about">About</a>
+      <a class="nav-teal" href="#thesis">Read the Thesis</a>
       <a class="nav-green" href="#series">Download Series</a>
       <a class="nav-purple" href="#sensemaking">Sensemaking Tools</a>
       <a class="nav-amber" href="#compass">Just Transition Compass</a>
+      <a class="nav-blue" href="#publications">Publications</a>
     </div>
   </div>
 </section>
@@ -700,7 +742,8 @@ footer a:hover { text-decoration: underline; }
 
   <!-- INTRO -->
   <section class="intro-section">
-    <p>Nearly four years of research — with an extensive research stay embedded in the EU NetZeroCities Mission Platform, working alongside Bristol City Council, community organisations, urban planning and finance specialists, closely following dozens of UK and EU 'Trailblazer' cities, and reviewing digital resources across more platforms than I can count — I kept encountering the same tension. The governance tools being developed for cities tackling the net zero transition were genuinely innovative: more participatory, more reflexive, more ambitious than anything that came before. And yet, the people trying to use them kept hitting the same walls.</p>
+    <p class="section-label">Why this research</p>
+    <p>Over four years of research — with an extensive research stay embedded in the EU NetZeroCities Mission Platform, working alongside Bristol City Council, community organisations, urban planning and finance specialists, closely following dozens of UK and EU 'Trailblazer' cities, and reviewing digital resources across more platforms than I can count — I kept encountering the same tension. The governance tools being developed for cities tackling the net zero transition were genuinely innovative: more participatory, more reflexive, more ambitious than anything that came before. And yet, the people trying to use them kept hitting the same walls.</p>
 
     <p>The frameworks are proliferating faster than cities can meaningfully integrate them — many too conceptual to operationalise, others genuinely useful but resource-intensive to learn and embed. Co-benefits are named in strategies but rarely measured. Community engagement is called for in guidance but often not adequately resourced. The 'radical collaboration' that the mission approach aspires to keeps colliding with austerity, risk aversion, and the collective action challenges of large-scale transformation.</p>
 
@@ -710,8 +753,13 @@ footer a:hover { text-decoration: underline; }
 
     <p>This series draws on that empirical work to offer something more than a critique. It maps what the tools are designed to do, where they fall short, and — crucially — what it actually takes to make them work in practice. Across Bristol, fellow Mission cities, and UK pathfinder places, the same finding kept surfacing: <strong>the gap between governance ambition and practice is not primarily technical. It's down to the long-term, complex 'people work' of more participatory, inclusive net zero futures: relational, institutional, and political.</strong></p>
 
+    <a class="callout" href="https://bristolclimatenature.org/news/finding-the-anchor-points-for-steering-bristols-just-transition/" target="_blank" rel="noopener">
+      <span class="callout-label">Commentary · Bristol Climate &amp; Nature Partnership · June 2026</span>
+      <span class="callout-title">Finding the anchor points for steering Bristol's just transition</span>
+      <span class="callout-desc">On the 'people work' behind net zero tools: chronically invisible, under-resourced and treated as overhead rather than core investment, and where Bristol is finding its anchor points. <span class="callout-more">Read the article →</span></span>
+    </a>
+
     <div class="chip-row">
-      <!-- Teal: governance tools & concepts -->
       <span class="chip teal">Net zero</span>
       <span class="chip teal">Urban governance</span>
       <span class="chip teal">Climate governance</span>
@@ -722,18 +770,53 @@ footer a:hover { text-decoration: underline; }
       <span class="chip teal">Climate City Contracts</span>
       <span class="chip teal">Learning innovation</span>
       <span class="chip teal">REPAIR framework</span>
-      <!-- Green: place & action -->
       <span class="chip green">Just transition</span>
       <span class="chip green">Co-benefits</span>
       <span class="chip green">Community climate action</span>
       <span class="chip green">Bristol City Council case</span>
       <span class="chip green">Place-based innovation</span>
       <span class="chip green">Financial innovation models</span>
-      <!-- Purple: networks & programmes -->
       <span class="chip purple">Mission cities</span>
       <span class="chip purple">NetZeroCities</span>
       <span class="chip purple">EU Cities Mission</span>
       <span class="chip purple">UK Net Zero Living</span>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="roadmap-section" id="roadmap">
+    <p class="section-label">How the research fits together</p>
+    <h2>From design to practice: three levels</h2>
+    <p class="roadmap-intro">The study followed governance tools from where they are designed, through the platform that adapts them for cities, to where they meet city and community realities. Each level produced its own outputs.</p>
+
+    <div class="level">
+      <div class="level-tag lv-macro">Macro</div>
+      <div class="level-body">
+        <p class="level-title">'Good governance' by design</p>
+        <p class="level-evidence">25 tools across four networks, including the UN Race to Zero and Race to Resilience, the EU Cities Mission and Energy Cities · 89 resources · 122 experts mapped · 24 informational interviews</p>
+        <p class="level-finding"><strong>Finding:</strong> convergence in design, captured in six REPAIR principles.</p>
+        <p class="level-outputs"><a href="#series" class="out b1o">Brief 1</a><a href="https://doi.org/10.3390/su17062698" target="_blank" rel="noopener" class="out">Sustainability paper</a></p>
+      </div>
+    </div>
+
+    <div class="level">
+      <div class="level-tag lv-meso">Meso</div>
+      <div class="level-body">
+        <p class="level-title">NetZeroCities Mission Platform (EU)</p>
+        <p class="level-evidence">Where tools are designed, translated and revised for 112 cities · six months embedded with ICLEI Europe · 10 Climate City Contracts analysed in depth · the climate journeys of 31 Climate City Contracts · 22 webinars</p>
+        <p class="level-finding"><strong>Finding:</strong> tools evolve without resolving the core tension: carbon is required, co-benefits only recommended.</p>
+        <p class="level-outputs"><a href="#series" class="out b2o">Brief 2</a><a href="#series" class="out b5o">Brief 5</a><a href="https://doi.org/10.1016/j.ugj.2026.05.002" target="_blank" rel="noopener" class="out">Urban Governance paper</a></p>
+      </div>
+    </div>
+
+    <div class="level">
+      <div class="level-tag lv-micro">Micro</div>
+      <div class="level-body">
+        <p class="level-title">Bristol and Net Zero Living places (Innovate UK)</p>
+        <p class="level-evidence">Where tools meet city and community realities · 16 interviews with 18 stakeholders · Bristol's Climate City Contract and related plans · 17 community climate action plans</p>
+        <p class="level-finding"><strong>Finding:</strong> implementation gaps, with the relational 'people work' left at the margins.</p>
+        <p class="level-outputs"><a href="#series" class="out b3o">Brief 3</a><a href="#series" class="out b4o">Brief 4</a><a href="#compass" class="out">Just Transition Compass</a></p>
+      </div>
     </div>
   </section>
 
@@ -751,9 +834,9 @@ footer a:hover { text-decoration: underline; }
           <p class="brief-tag">Brief 1 · 21 May 2026</p>
           <p class="brief-title">Contemporary Urban Governance Innovation Design: Principles, Tools, and an Innovation Typology</p>
           <p class="brief-desc">Introduces the REPAIR framework — six governance innovation design principles synthesised from 25 Procedural Governance Tools — and the Innovation Diamond typology. The foundational conceptual toolkit for the whole series.</p>
-          <p class="brief-supplement">Supplements the peer-reviewed article <em>Cities and governance for net-zero</em> in <em>Sustainability</em> (2025) — <a href="https://doi.org/10.3390/su17062698" target="_blank" onclick="event.stopPropagation()">doi.org/10.3390/su17062698</a></p>
+          <p class="brief-supplement">Supplements the peer-reviewed article <em>Cities and governance for net-zero</em> in <em>Sustainability</em> (2025) — <a href="https://doi.org/10.3390/su17062698" target="_blank" rel="noopener" onclick="event.stopPropagation()">doi.org/10.3390/su17062698</a></p>
         </div>
-        <a class="brief-dl" href="https://zenodo.org/records/20595053/files/NZF_PolicyBrief1_Urban_Gov_Design.pdf?download=1" target="_blank" onclick="event.stopPropagation()">
+        <a class="brief-dl" href="https://zenodo.org/records/20595053/files/NZF_PolicyBrief1_Urban_Gov_Design.pdf?download=1" target="_blank" rel="noopener" onclick="event.stopPropagation()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           Download PDF
         </a>
@@ -765,9 +848,9 @@ footer a:hover { text-decoration: underline; }
           <p class="brief-tag">Brief 2 · 26 May 2026</p>
           <p class="brief-title">Valuing What Matters in Urban Climate Governance: Co-Benefits Gaps and Functions in Making the Case for Action</p>
           <p class="brief-desc">Traces a four-stage 'co-benefits cascade' — from what frameworks propose to what is actually measured — across Mission Label cities, from a close examination of the 10 in Cohort 1, to wider patterns mirrored in the 92 in Cohorts 1–4, to the overarching urban climate governance data system. Introduces the Four Functions Model for how cities use co-benefits in practice.</p>
-          <p class="brief-supplement">Supplements the article <em>Making the Case for Climate Action in Cities</em> in <em>Urban Governance</em> (2026) — <a href="https://doi.org/10.1016/j.ugj.2026.05.002" target="_blank" onclick="event.stopPropagation()">doi.org/10.1016/j.ugj.2026.05.002</a></p>
+          <p class="brief-supplement">Supplements the article <em>Making the Case for Climate Action in Cities</em> in <em>Urban Governance</em> (2026) — <a href="https://doi.org/10.1016/j.ugj.2026.05.002" target="_blank" rel="noopener" onclick="event.stopPropagation()">doi.org/10.1016/j.ugj.2026.05.002</a></p>
         </div>
-        <a class="brief-dl" href="https://zenodo.org/records/20595362/files/NZF_PolicyBrief2_Co-Benefits%20in%20Urban%20Gov.pdf?download=1" target="_blank" onclick="event.stopPropagation()">
+        <a class="brief-dl" href="https://zenodo.org/records/20595362/files/NZF_PolicyBrief2_Co-Benefits%20in%20Urban%20Gov.pdf?download=1" target="_blank" rel="noopener" onclick="event.stopPropagation()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           Download PDF
         </a>
@@ -780,7 +863,7 @@ footer a:hover { text-decoration: underline; }
           <p class="brief-title">Governing a Just Net Zero Transition: The Bristol Toolkit and City and Community Visions for Change</p>
           <p class="brief-desc">Maps a sample of Bristol's cross-sector decision-support toolkit — the Four-Lens Model, the Tripod Approach, Community Climate Action Plans — and asks: are city and community visions for change converging, or running in parallel?</p>
         </div>
-        <a class="brief-dl" href="https://zenodo.org/records/20595591/files/NZF_PolicyBrief3_Bristol%20Just%20Transition%20Toolkit.pdf?download=1" target="_blank" onclick="event.stopPropagation()">
+        <a class="brief-dl" href="https://zenodo.org/records/20595591/files/NZF_PolicyBrief3_Bristol%20Just%20Transition%20Toolkit.pdf?download=1" target="_blank" rel="noopener" onclick="event.stopPropagation()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           Download PDF
         </a>
@@ -793,7 +876,7 @@ footer a:hover { text-decoration: underline; }
           <p class="brief-title">Governing Net Zero Missions: Innovation, Alignment, and Mobilisation Insights from Bristol and Fellow Cities</p>
           <p class="brief-desc">Draws on 16 stakeholder interviews across Bristol's public, knowledge/advisory, and VCSE sectors to examine the 'people work' of mission governance — why alignment across competing institutional logics and 'languages' is so hard, and what actually makes it possible.</p>
         </div>
-        <a class="brief-dl" href="https://zenodo.org/records/20595731/files/NZF_PolicyBrief4_Gov%20Net%20Zero%20Missions.pdf?download=1" target="_blank" onclick="event.stopPropagation()">
+        <a class="brief-dl" href="https://zenodo.org/records/20595731/files/NZF_PolicyBrief4_Gov%20Net%20Zero%20Missions.pdf?download=1" target="_blank" rel="noopener" onclick="event.stopPropagation()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           Download PDF
         </a>
@@ -806,7 +889,7 @@ footer a:hover { text-decoration: underline; }
           <p class="brief-title">Missions, Myths, and Contemporary Procedural Governance Tools: Reflections and a Proposed Research Agenda</p>
           <p class="brief-desc">A critical synthesis. Applies the 3Ms — Myths, Mechanisms, and Productive Margins — to evaluate what EU Cities Mission and UK Net Zero Living programme approaches have achieved, where assumptions don't hold, and what a future research and governance design agenda must address.</p>
         </div>
-        <a class="brief-dl" href="https://zenodo.org/records/20595828/files/NZF_PolicyBrief5_Missions%2C%20Myths%2C%20and%20PGTs.pdf?download=1" target="_blank" onclick="event.stopPropagation()">
+        <a class="brief-dl" href="https://zenodo.org/records/20595828/files/NZF_PolicyBrief5_Missions%2C%20Myths%2C%20and%20PGTs.pdf?download=1" target="_blank" rel="noopener" onclick="event.stopPropagation()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           Download PDF
         </a>
@@ -870,7 +953,6 @@ footer a:hover { text-decoration: underline; }
     <h2>The Just Transition Compass</h2>
     <p>A canvas for mapping your enabling ecosystem — grounded in the NZF research series. Each innovation domain and reflective prompt draws on the evidence and frameworks developed across the five briefs. The colour-coded brief references below show where each domain is primarily rooted.</p>
 
-    <!-- Brief legend -->
     <div class="compass-brief-legend">
       <span class="brief-badge bb1"><span class="dot"></span>NZF-B1 · Urban Governance Innovation Design</span>
       <span class="brief-badge bb2"><span class="dot"></span>NZF-B2 · Co-Benefits in Urban Climate Governance</span>
@@ -879,7 +961,6 @@ footer a:hover { text-decoration: underline; }
       <span class="brief-badge bb5"><span class="dot"></span>NZF-B5 · Missions, Myths &amp; Contemporary PGTs</span>
     </div>
 
-    <!-- Domain cards -->
     <div class="compass-domain-grid">
 
       <div class="compass-domain-card">
@@ -946,7 +1027,7 @@ footer a:hover { text-decoration: underline; }
         </div>
       </div>
 
-    </div><!-- /compass-domain-grid -->
+    </div>
 
     <div class="compass-ee-box">
       <p><strong>Enabling Ecosystem</strong> — the relational 'people work' and 'impact infrastructure' that hold the innovation domains together. Anchor people, brokers, and a neutral space are often the starting point: who convenes across sectors? Where is the trusted, non-issue-specific space that can hold relationships over time?
@@ -957,7 +1038,7 @@ footer a:hover { text-decoration: underline; }
     </div>
 
     <div class="compass-dl-row">
-      <a class="compass-dl-btn" href="https://zenodo.org/records/20829964/files/NZF_Just_Transition_Compass_Terwilliger_2026.pdf?download=1" target="_blank">
+      <a class="compass-dl-btn" href="https://zenodo.org/records/20829964/files/NZF_Just_Transition_Compass_Terwilliger_2026.pdf?download=1" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         Download Compass Guidebook
       </a>
@@ -965,6 +1046,24 @@ footer a:hover { text-decoration: underline; }
     </div>
 
     <a class="back-to-top" href="#top">↑ Back to top</a>
+  </section>
+
+  <!-- THESIS (dig deeper) -->
+  <section class="thesis-section" id="thesis">
+    <p class="section-label">Dig deeper</p>
+    <div class="thesis-card">
+      <p class="thesis-kicker">Read the thesis</p>
+      <h2>Towards More Participatory Net Zero Futures (NZF): How Can Cities Effectively Mobilize Resources to Implement Inclusive, Participatory Net Zero Strategies Aligned with SDG Goals?</h2>
+      <p>The full doctoral thesis behind the briefs and the Compass, with the complete evidence base, methods and findings across all three levels of the study.</p>
+      <div class="cite-box">
+        <strong>Cite as</strong>
+        Terwilliger, J. (2026) <em>Towards More Participatory Net Zero Futures (NZF): How Can Cities Effectively Mobilize Resources to Implement Inclusive, Participatory Net Zero Strategies Aligned with SDG Goals?</em> PhD thesis. University of Surrey. Available at: <a href="https://doi.org/10.15126/thesis.902343" target="_blank" rel="noopener">https://doi.org/10.15126/thesis.902343</a>.
+      </div>
+      <a class="btn btn-teal" href="https://doi.org/10.15126/thesis.902343" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        Read the thesis
+      </a>
+    </div>
   </section>
 
   <!-- WHO IT'S FOR -->
@@ -985,37 +1084,164 @@ footer a:hover { text-decoration: underline; }
     <p>The productive margins are real. Trust-based city–civil society partnerships are deepening. Co-benefits approaches are becoming more integrated into planning. Cross-sector networks are strengthening. These are critical footholds — and they deserve to be recognised, resourced, and connected, rather than allowed to dissolve when project funding ends.</p>
   </section>
 
+  <!-- WHAT PEOPLE ARE SAYING -->
+  <section class="narrative-section" id="impact">
+    <p class="section-label">Use and feedback</p>
+    <h2>What people are saying</h2>
+
+    <div class="use-grid">
+      <div class="use-item"><p class="use-where">Bristol</p><p>City officers and Bristol Climate &amp; Nature Partnership partners used the outputs to take stock and inform next steps for the Transition Team and partnership work.</p></div>
+      <div class="use-item"><p class="use-where">Practitioners</p><p>Brief 2 used in a talk at the European Council for an Energy Efficient Economy; the briefs used by an urban climate strategy consultant to inform a retrofit theory of change.</p></div>
+      <div class="use-item"><p class="use-where">NetZeroCities</p><p>The consortium applied the impact pathway analytical approach across 92 Mission city plans as part of the CCC Highlights – Co-benefits and Indicators white paper, and used the gap analysis to inform monitoring, evaluation and learning, and Climate City Contract support.</p></div>
+    </div>
+
+    <blockquote class="quote-feature">
+      <p>"It is so validating to have someone externally acknowledge (based on research) … the 'people work' that makes these tools function."</p>
+    </blockquote>
+
+    <div class="quote-grid">
+      <blockquote class="quote"><p>"In your research briefs you've been very clear and a 'frank appraisal' is a good description! None of this work is easy. You've shone a light on the problems of an approach that brings a lot of tools but does not necessarily enhance a place's capacity to use them."</p></blockquote>
+      <blockquote class="quote"><p>"We've all benefitted from the reflection and insight that comes from talking through our ideas and processes in the space allowed by your interviews."</p></blockquote>
+      <blockquote class="quote"><p>"I've just read through the policy brief [Brief 2]. It's great and provided helpful EU context for a presentation I will give at the European Council for an Energy Efficient Economy tomorrow."</p></blockquote>
+      <blockquote class="quote"><p>"Great example of the importance of human intelligence and relationships given the backdrop of the growing artificial intelligence adoption."</p></blockquote>
+      <blockquote class="quote"><p>"The [Sustainability] paper is very valuable: well written, solid and very informative."</p></blockquote>
+      <blockquote class="quote"><p>"Your research work and insights are invaluable. Will certainly reflect on application to my work."</p></blockquote>
+    </div>
+    <p class="quote-source">Anonymised feedback from practitioners and stakeholders, 2026.</p>
+  </section>
+
+  <!-- ABOUT THE RESEARCH -->
+  <section class="narrative-section" id="about">
+    <p class="section-label">About the research</p>
+    <h2>How the study was done</h2>
+
+    <p>The Net Zero Futures (NZF) study (2022–2026) examined how cities can mobilise resources to implement inclusive, participatory net zero strategies aligned with the Sustainable Development Goals. It worked through embedded sensemaking loops, each of which changed the questions, the framing and the outputs:</p>
+
+    <ol class="loops">
+      <li><strong>Embed.</strong> Six months in the NetZeroCities consortium with ICLEI Europe's task group, and in Innovate UK's Net Zero Living Programme Future Ready community of practice.</li>
+      <li><strong>Make sense actively.</strong> Following tools while they were still being designed and revised: what's intended, what's used, what's missing. Sense-checked through 24 informational interviews with 22 experts in the wider mission innovation ecosystem.</li>
+      <li><strong>Triangulate.</strong> 16 interviews with 18 stakeholders across the public sector, knowledge and advisory organisations, and community (VCSE) organisations, alongside documents, observations, 218+ digital resources and a reflective notebook.</li>
+      <li><strong>Share back and adapt.</strong> Interim outputs checked with partners before the final briefs and tools.</li>
+    </ol>
+
+    <p>The research was funded by a competitive University of Surrey doctoral scholarship through the Net Zero Carbon Energy Systems cluster in the School of Engineering, with Turing Mobility and faculty matching fieldwork grants. Many thanks to Lund University's International Institute for Industrial Environmental Economics (IIIEE), ICLEI Europe and De Montfort University's Institute for Sustainable Futures for hosting parts of the research, and to all the experts who took part.</p>
+  </section>
+
+  <!-- ABOUT JOEL -->
+  <section class="narrative-section" id="about-joel">
+    <p class="section-label">About the author</p>
+    <h2>Joel Terwilliger</h2>
+
+    <div class="bio-intro">
+      <img class="bio-photo" src="data:image/jpeg;base64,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" alt="Joel Terwilliger" width="140" height="140">
+      <p>Programme, partnerships and engagement professional and action-practitioner researcher working where social and environmental impact meet, with more than ten years across non-profits, social enterprise, higher education and climate policy research in the UK, US, New Zealand and Australia.</p>
+    </div>
+
+    <p>Joel holds a PhD in Environment and Sustainability from the University of Surrey (2026), supervised by Assoc. Prof. Ian Christie, Prof. Subhes Bhattacharyya and Prof. Stelvia Matos. His doctoral research looks at why city climate plans stall between ambition and delivery, and how partnerships between local government, communities, universities and industry can close the gap.</p>
+
+    <p>Alongside the PhD, he was a Visiting Researcher with ICLEI Europe in NetZeroCities, the Horizon Europe consortium supporting the EU Mission for 100 Climate-Neutral and Smart Cities, where he worked across the Climate City Contract and Monitoring, Evaluation and Learning thematic research areas. He was also a Visiting Scholar at De Montfort University's Institute for Sustainable Futures, a visiting PhD researcher at Lund University's IIIEE, and supported dissemination for SIGMA, a UKRI-funded consortium of UK and African partners working on mini-grids in Kenya, Nigeria, Senegal and Tanzania.</p>
+
+    <p>Before his doctoral research, Joel spent a decade in engagement, partnerships and philanthropy. As Alumni Relations Manager at the University of Auckland, he led engagement for a global community of 200,000+ alumni with a team of up to six, and founded Volunteer Impact Week, a university-wide volunteering initiative linked to the UN Sustainable Development Goals (40+ community partners and 1,100+ volunteers, 2019–21). It was a Council for Advancement and Support of Education (CASE) Platinum Awards finalist in 2020. He built the alumni relations function at Newcastle University Business School, and earlier worked in the US non-profit sector, setting up the CRM data systems at the Alaska Conservation Foundation and project-managing the launch of its first grantmaking database and application portal.</p>
+
+    <p>Social enterprise and impact run through this work. During his master's in not-for-profit and social enterprise management at the University of Technology Sydney, he took on a capstone consultancy and paid advisory role with WorkVentures, a Sydney IT and e-waste social enterprise, reviewing its external engagement and developing a strategic plan, adopted by leadership and the Board, to establish an alumni relations and fundraising function. He also led the team that built the business case for RepairRevolution, a proposed repair social enterprise that would bring refugees into work through pop-up repair shops. On a UTS scholarship exchange at Stockholm University in 2017, studying at the Stockholm School of Entrepreneurship, Stockholm Business School and the Department of Social Work, he delivered a consultancy project for Smaka Lokal, a food-waste social enterprise at Impact Hub Stockholm, covering market, user and financial analysis, raising external capital and building volunteer alliances.</p>
+
+    <p>Monitoring, evaluation and learning is the other common thread: from KPIs and dashboards for alumni engagement at Auckland, to analysing how EU Mission cities plan and monitor the co-benefits of climate action, to monitoring and learning insights for Bristol's community climate action plans. He also holds a BSc in Mathematics from the University of Central Arkansas.</p>
+
+    <div class="bio-links">
+      <a href="https://www.linkedin.com/in/joel-terwilliger/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://orcid.org/0000-0003-4893-2846" target="_blank" rel="noopener">ORCID 0000-0003-4893-2846</a>
+      <a href="#publications">Publications</a>
+    </div>
+
+    <h3>Selected roles</h3>
+    <p class="timeline-group">Research and policy</p>
+    <ul class="timeline">
+      <li><span class="when">2022–2026</span><span class="what"><strong>PhD Researcher, Net Zero Carbon Energy Systems</strong> <span>· University of Surrey</span></span></li>
+      <li><span class="when">2024–2026</span><span class="what"><strong>Visiting Scholar</strong> <span>· Institute for Sustainable Futures, De Montfort University</span></span></li>
+      <li><span class="when">2024</span><span class="what"><strong>Visiting Researcher, Climate Neutral Cities Mission Task Group</strong> <span>· ICLEI Europe (NetZeroCities), Freiburg</span></span></li>
+      <li><span class="when">2023–2024</span><span class="what"><strong>Research Assistant, Project Dissemination</strong> <span>· SIGMA (UKRI GCRF), University of Surrey</span></span></li>
+      <li><span class="when">2023</span><span class="what"><strong>Visiting PhD Researcher</strong> <span>· IIIEE, Lund University</span></span></li>
+      <li><span class="when">2022–2023</span><span class="what"><strong>Communications Officer</strong> <span>· Institute for Sustainability, University of Surrey</span></span></li>
+    </ul>
+    <p class="timeline-group">Engagement, partnerships and social impact</p>
+    <ul class="timeline">
+      <li><span class="when">2018–2022</span><span class="what"><strong>Alumni Relations Manager</strong> <span>· University of Auckland</span></span></li>
+      <li><span class="when">2016</span><span class="what"><strong>Member and Alumni Relations Officer (advisory)</strong> <span>· WorkVentures, Sydney</span></span></li>
+      <li><span class="when">2016</span><span class="what"><strong>Advancement Project Officer</strong> <span>· University of Technology Sydney</span></span></li>
+      <li><span class="when">2014–2016</span><span class="what"><strong>Alumni Relations Manager</strong> <span>· Newcastle University Business School</span></span></li>
+      <li><span class="when">2012–2014</span><span class="what"><strong>Information Services Specialist</strong> <span>· Alaska Conservation Foundation</span></span></li>
+      <li><span class="when">2009–2012</span><span class="what"><strong>Funding research and development roles</strong> <span>· GrantStation, The Funding Exchange, Fairbanks Summer Arts Festival, Washington State Department of Commerce</span></span></li>
+    </ul>
+    <a class="back-to-top" href="#top">↑ Back to top</a>
+  </section>
+
 </div><!-- /content-wrap -->
 
-<!-- ABOUT -->
-<div class="content-wrap">
-  <section class="about-section" id="about">
-    <div class="about-inner">
-      <div>
-        <h3>About the research</h3>
-        <p>The Net Zero Futures (NZF) study (2022–2026) examined how cities can effectively mobilise resources to implement inclusive, participatory net zero strategies aligned with SDG goals. Phase 1 mapped 25 governance tools across UK, EU, and global contexts. Phase 2 involved six months embedded within the NetZeroCities Mission Platform, followed by a case study of Bristol's Net Zero Investment Co-Innovation Lab, drawing on 16 interviews with 18 experts across three stakeholder clusters. 24 expert informational interviews with 22 experts were conducted across the study.</p>
-        <p>The research was made possible by a University of Surrey–Centre for Environment and Sustainability doctoral scholarship and Turing Scheme mobility funding support. Many thanks to the Lund University International Institute for Industrial Environmental Economics, ICLEI Europe, and De Montfort University Institute for Sustainable Futures research groups for hosting parts of the research, and to all the experts that engaged as a part of the study.</p>
-      </div>
-      <div>
-        <h3>About Joel Terwilliger</h3>
-        <p>Joel Terwilliger is an impact and engagement professional and action-practitioner researcher working at the intersection of urban climate governance, just transition, and participatory innovation. He brings over a decade of experience leading stakeholder engagement, communications, and partnership development across higher education and the non-profit sector internationally — alongside nearly four years of doctoral research in UK and EU climate policy contexts.</p>
-        <p>His doctoral research, <em>Towards More Participatory Net Zero Futures</em> (University of Surrey, supervised by Assoc. Prof. Ian Christie, Prof. Subhes Bhattacharyya, and Prof. Stelvia Matos), was developed through direct engagement with the NetZeroCities EU Cities Mission consortium, Bristol City Council's Net Zero Investment Co-Innovation Lab, and Innovate UK's Net Zero Living programme. As a Visiting Researcher at ICLEI Europe (Freiburg, 2024), he contributed to the Climate City Contracts and Monitoring, Evaluation and Learning work packages — including a co-benefits gap analysis that informed the first CCC annual trends report, and the 'CCC Highlights' series, which was adopted and scaled as a core consortium output.</p>
-        <p>Before his doctoral research, Joel led alumni relations and engagement strategy at the University of Auckland (200,000+ alumni across Asia Pacific, Europe, and the US), Newcastle University Business School, and the University of Technology Sydney. He has built international networks, designed large-scale engagement programmes aligned to the UN SDGs, and translated complex research and policy for non-specialist audiences. He is also a Visiting Scholar at the Institute for Sustainable Futures, De Montfort University.</p>
-        <p>His peer-reviewed article on governance innovation design is published in <em>Sustainability</em> (2025, 17(6), p. 2698): <a href="https://doi.org/10.3390/su17062698" target="_blank">doi.org/10.3390/su17062698</a>. His second article, on co-benefits and monitoring systems in urban governance, is published in <em>Urban Governance</em> (2026): <a href="https://doi.org/10.1016/j.ugj.2026.05.002" target="_blank">doi.org/10.1016/j.ugj.2026.05.002</a>.</p>
-        <div class="about-links">
-          <a href="https://www.linkedin.com/in/joel-terwilliger-8aab2a19/" target="_blank">LinkedIn</a>
-          <a href="https://orcid.org/0000-0003-4893-2846" target="_blank">ORCID 0000-0003-4893-2846</a>
-        </div>
-        <a class="back-to-top" href="#top">↑ Back to top</a>
-      </div>
-    </div>
-  </section>
-</div>
+<!-- PUBLICATIONS -->
+<section class="pubs-section" id="publications">
+  <div class="pubs-inner">
+    <p class="section-label">Publications and outputs</p>
+    <h2>Publications</h2>
+
+    <h3 class="pub-group">Thesis</h3>
+    <ul class="pub-list">
+      <li>Terwilliger, J. (2026) <em>Towards More Participatory Net Zero Futures (NZF): How Can Cities Effectively Mobilize Resources to Implement Inclusive, Participatory Net Zero Strategies Aligned with SDG Goals?</em> PhD thesis. University of Surrey. Available at: <a href="https://doi.org/10.15126/thesis.902343" target="_blank" rel="noopener">https://doi.org/10.15126/thesis.902343</a>.</li>
+    </ul>
+
+    <h3 class="pub-group">Peer-reviewed journal articles</h3>
+    <ul class="pub-list">
+      <li>Terwilliger, J., Christie, I. and Bhattacharyya, S. (2026) 'Making the case for climate action in cities: The role of co-benefits and monitoring systems in urban governance for net zero', <em>Urban Governance</em>, 6(2), pp. 211–244. Available at: <a href="https://doi.org/10.1016/j.ugj.2026.05.002" target="_blank" rel="noopener">https://doi.org/10.1016/j.ugj.2026.05.002</a>.</li>
+      <li>Bradley, P. et al. (2026) 'Supporting Opportunities for Place-based Green Jobs and Sustainable Living', <em>Sustainable Communities</em>. Available at: <a href="https://doi.org/10.1080/29931282.2026.2748715" target="_blank" rel="noopener">https://doi.org/10.1080/29931282.2026.2748715</a>.</li>
+      <li>Terwilliger, J. and Christie, I. (2025) 'Cities and Governance for Net-Zero: Assessing Procedures and Tools for Innovative Design of Urban Climate Governance in Europe', <em>Sustainability</em>, 17(6), 2698. Available at: <a href="https://doi.org/10.3390/su17062698" target="_blank" rel="noopener">https://doi.org/10.3390/su17062698</a>.</li>
+    </ul>
+
+    <h3 class="pub-group">Research series and practitioner tools</h3>
+    <ul class="pub-list">
+      <li>Terwilliger, J. (2026) <em>Contemporary Urban Governance Innovation Design: Principles, Tools, and an Innovation Typology</em>. Net Zero Futures Research Series, Brief 1. Guildford: University of Surrey Centre for Environment and Sustainability. Available at: <a href="https://doi.org/10.5281/zenodo.20595053" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.20595053</a>.</li>
+      <li>Terwilliger, J. (2026) <em>Valuing What Matters in Urban Climate Governance: Co-Benefits Gaps and Functions in Making the Case for Action</em>. Net Zero Futures Research Series, Brief 2. Guildford: University of Surrey Centre for Environment and Sustainability. Available at: <a href="https://doi.org/10.5281/zenodo.20595362" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.20595362</a>.</li>
+      <li>Terwilliger, J. (2026) <em>Governing a Just Net Zero Transition: The Bristol Toolkit and City and Community Visions for Change</em>. Net Zero Futures Research Series, Brief 3. Guildford: University of Surrey Centre for Environment and Sustainability. Available at: <a href="https://doi.org/10.5281/zenodo.20595591" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.20595591</a>.</li>
+      <li>Terwilliger, J. (2026) <em>Governing Net Zero Missions: Innovation, Alignment, and Mobilisation Insights from Bristol and Fellow Cities</em>. Net Zero Futures Research Series, Brief 4. Guildford: University of Surrey Centre for Environment and Sustainability. Available at: <a href="https://doi.org/10.5281/zenodo.20595731" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.20595731</a>.</li>
+      <li>Terwilliger, J. (2026) <em>Missions, Myths, and Contemporary Procedural Governance Tools: Reflections and a Proposed Research Agenda</em>. Net Zero Futures Research Series, Brief 5. Guildford: University of Surrey Centre for Environment and Sustainability. Available at: <a href="https://doi.org/10.5281/zenodo.20595828" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.20595828</a>.</li>
+      <li>Terwilliger, J. (2026) <em>The Just Transition Compass: A Guidebook and Canvas for Mapping Your Enabling Ecosystem</em>. Guildford: University of Surrey Centre for Environment and Sustainability. Available at: <a href="https://doi.org/10.5281/zenodo.20829964" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.20829964</a>.</li>
+      <li>Terwilliger, J. (2026) 'Finding the anchor points for steering Bristol's just transition', <em>Bristol Climate &amp; Nature Partnership</em>, 25 June. Available at: <a href="https://bristolclimatenature.org/news/finding-the-anchor-points-for-steering-bristols-just-transition/" target="_blank" rel="noopener">https://bristolclimatenature.org/news/finding-the-anchor-points-for-steering-bristols-just-transition/</a> (Accessed: 2 December 2026).</li>
+    </ul>
+
+    <h3 class="pub-group">Reports and working papers</h3>
+    <ul class="pub-list">
+      <li>Terwilliger, J. (2026) <em>Co-Benefits Indicators Used by Cohort 1 Mission Cities: Gap Analysis Report</em>. Zenodo. Available at: <a href="https://doi.org/10.5281/zenodo.18790253" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.18790253</a>.</li>
+      <li>Bradley, P., Everard, M., Whittard, D., Vendrame, V., Mulholland, J. and Terwilliger, J. (2024) <em>A Framework for Supporting Opportunities for Green Jobs and Sustainable Living</em>. Working paper. Bristol: Sustainable Economies Research Group, UWE Bristol. Available at: <a href="https://www2.uwe.ac.uk/faculties/BBS/Documents/bradley_a-framework-for-supporting-opportunities-for-green-jobs-and-sustainable-living.pdf" target="_blank" rel="noopener">https://www2.uwe.ac.uk/faculties/BBS/Documents/bradley_a-framework-for-supporting-opportunities-for-green-jobs-and-sustainable-living.pdf</a> (Accessed: 2 December 2026).</li>
+    </ul>
+
+    <h3 class="pub-group">Contributions to consortium outputs</h3>
+    <ul class="pub-list">
+      <li>Conci, M.A. and Palmia, F. (2025) <em>CCC Highlights – Co-benefits and Indicators</em>. White paper. NetZeroCities. Available at: <a href="https://netzerocities.app/resource-4776" target="_blank" rel="noopener">https://netzerocities.app/resource-4776</a> (Accessed: 2 December 2026). (Contributor.)</li>
+      <li>Edmondson, D. et al. (2024) <em>Climate City Contract Annual Trends Report V1</em>. NetZeroCities Deliverable D1.1. Available at: <a href="https://netzerocities.eu/wp-content/uploads/2024/10/SGA-NZC-D1.1-CCC-Trend-report-1.pdf" target="_blank" rel="noopener">https://netzerocities.eu/wp-content/uploads/2024/10/SGA-NZC-D1.1-CCC-Trend-report-1.pdf</a> (Accessed: 2 December 2026). (Contributor.)</li>
+    </ul>
+
+    <h3 class="pub-group">Book reviews</h3>
+    <ul class="pub-list">
+      <li>Terwilliger, J. (2023) 'The New Environmental Economics: Sustainability and Justice, by Éloi Laurent' [Book review], <em>Environmental Politics</em>, 32(3), pp. 561–563. Available at: <a href="https://doi.org/10.1080/09644016.2023.2172654" target="_blank" rel="noopener">https://doi.org/10.1080/09644016.2023.2172654</a>.</li>
+      <li>Terwilliger, J. (2022) 'A Climate Policy Revolution: What the Science of Complexity Reveals about Saving Our Planet, by Roland Kupers' [Book review], <em>Environmental Politics</em>, 31(6), pp. 1102–1104. Available at: <a href="https://doi.org/10.1080/09644016.2022.2079213" target="_blank" rel="noopener">https://doi.org/10.1080/09644016.2022.2079213</a>.</li>
+      <li>Terwilliger, J. (2021) 'Global Energy Politics, by Thijs Van de Graaf and Benjamin K. Sovacool' [Book review], <em>Environmental Politics</em>, 30(3), pp. 488–490. Available at: <a href="https://doi.org/10.1080/09644016.2020.1865727" target="_blank" rel="noopener">https://doi.org/10.1080/09644016.2020.1865727</a>.</li>
+    </ul>
+
+    <h3 class="pub-group">Conference papers</h3>
+    <ul class="pub-list">
+      <li>Terwilliger, J. (2025) 'Making the Case for Climate Action in Cities: Co-benefits &amp; Monitoring Systems used by City Networks'. Paper presented at the RGS-IBG Annual International Conference 2025, Birmingham, 28 August.</li>
+    </ul>
+
+    <h3 class="pub-group">Media and service</h3>
+    <p class="pub-note">Interviewed and quoted in 'The Evolution of Virtual Volunteering', <em>Currents</em> (Council for Advancement and Support of Education), November–December 2020.</p>
+    <p class="pub-note">Volunteer peer reviewer for academic journals, including <em>Frontiers in Sustainable Cities</em> and <em>International Environmental Agreements</em>.</p>
+
+    <a class="back-to-top" href="#top">↑ Back to top</a>
+  </div>
+</section>
 
 <footer>
   <p>Net Zero Futures Research Series &nbsp;·&nbsp; University of Surrey Centre for Environment and Sustainability &nbsp;·&nbsp; 2026<br>
-  Suggested citation: Terwilliger, J., 2026. <em>Net Zero Futures Research Series</em>. University of Surrey Centre for Environment and Sustainability.<br>
-  Available at: <a href="https://zenodo.org/communities/nzf-series/records" target="_blank">zenodo.org/communities/nzf-series/records</a></p>
+  Suggested citation: Terwilliger, J. (2026) <em>Net Zero Futures Research Series</em>. University of Surrey Centre for Environment and Sustainability.
+  Available at: <a href="https://zenodo.org/communities/nzf-series/records" target="_blank" rel="noopener">zenodo.org/communities/nzf-series/records</a></p>
 </footer>
 
 </body>
